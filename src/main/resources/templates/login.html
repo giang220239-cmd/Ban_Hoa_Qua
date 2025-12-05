@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments/head :: head('Login - Fruitables')"></head>
+<body>
+
+<!-- Spinner Start -->
+<div th:replace="fragments/spinner :: spinner"></div>
+<!-- Spinner End -->
+
+<!-- Navbar start -->
+<div th:replace="fragments/navbar :: navbar"></div>
+<!-- Navbar End -->
+
+<!-- Modal Search Start -->
+<div th:replace="fragments/modal-search :: modal-search"></div>
+<!-- Modal Search End -->
+
+<!-- Single Page Header start -->
+<div class="container-fluid page-header py-5">
+    <h1 class="text-center text-white display-6">Login</h1>
+    <ol class="breadcrumb justify-content-center mb-0">
+        <li class="breadcrumb-item"><a th:href="@{/}">Home</a></li>
+        <li class="breadcrumb-item active text-white">Login</li>
+    </ol>
+</div>
+<!-- Single Page Header End -->
+
+<!-- Login Start -->
+<!-- Login Start -->
+<div class="container-fluid py-5">
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-6 col-xl-5">
+                <div class="bg-light rounded p-5">
+                    <div class="text-center mb-4">
+                        <h3 class="text-primary">Welcome Back!</h3>
+                        <p class="text-muted">Sign in to your account to continue</p>
+                    </div>
+                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                        <i class="fas fa-check-circle me-2"></i>Login successful!
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+
+                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                        <i class="fas fa-exclamation-circle me-2"></i>Invalid email or password!
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+
+                    <form action="#">
+                        <div class="mb-4">
+                            <label class="form-label">Email Address<sup>*</sup></label>
+                            <div class="input-group">
+                                    <span class="input-group-text bg-white border-end-0">
+                                        <i class="fas fa-envelope text-primary"></i>
+                                    </span>
+                                <input type="email" class="form-control border-start-0" placeholder="Enter your email" required>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label">Password<sup>*</sup></label>
+                            <div class="input-group">
+                                    <span class="input-group-text bg-white border-end-0">
+                                        <i class="fas fa-lock text-primary"></i>
+                                    </span>
+                                <input type="password" class="form-control border-start-0" placeholder="Enter your password" required>
+                                <span class="input-group-text bg-white border-start-0" style="cursor: pointer;">
+                                        <i class="fas fa-eye text-primary"></i>
+                                    </span>
+                            </div>
+                        </div>
+
+                        <div class="mb-4 d-flex justify-content-between align-items-center">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="rememberMe">
+                                <label class="form-check-label" for="rememberMe">
+                                    Remember me
+                                </label>
+                            </div>
+                            <a href="forgot-password.html" class="text-primary">Forgot Password?</a>
+                        </div>
+
+                        <button type="submit" class="btn border-secondary w-100 py-3 rounded-pill text-primary mb-4">
+                            <i class="fas fa-sign-in-alt me-2"></i>Login
+                        </button>
+
+                        <div class="text-center mb-4">
+                            <span class="text-muted">or continue with</span>
+                        </div>
+
+                        <div class="row g-3 mb-4">
+                            <div class="col-6">
+                                <button type="button" class="btn btn-outline-primary w-100 py-2">
+                                    <i class="fab fa-google me-2"></i>Google
+                                </button>
+                            </div>
+                            <div class="col-6">
+                                <button type="button" class="btn btn-outline-primary w-100 py-2">
+                                    <i class="fab fa-facebook-f me-2"></i>Facebook
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="text-center">
+                            <p class="mb-0">Don't have an account? <a th:href="@{register}" class="text-primary fw-bold">Sign Up</a></p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Login End -->
+
+<!-- Login End -->
+
+<!-- Footer Start -->
+<div th:replace="fragments/footer :: footer"></div>
+<!-- Footer End -->
+
+<!-- Copyright Start -->
+<div th:replace="fragments/footer :: copyright"></div>
+<!-- Copyright End -->
+
+<!-- Back to Top -->
+<a th:replace="fragments/back-to-top :: back-to-top"></a>
+
+<!-- JavaScript Libraries -->
+<div th:replace="fragments/scripts :: scripts"></div>
+
+<!-- Toggle Password Visibility -->
+<script>
+    function togglePassword() {
+        const passwordInput = document.getElementById('passwordInput');
+        const toggleIcon = document.getElementById('toggleIcon');
+
+        if (passwordInput.type === 'password') {
+            passwordInput.type = 'text';
+            toggleIcon.classList.remove('fa-eye');
+            toggleIcon.classList.add('fa-eye-slash');
+        } else {
+            passwordInput.type = 'password';
+            toggleIcon.classList.remove('fa-eye-slash');
+            toggleIcon.classList.add('fa-eye');
+        }
+    }
+</script>
+
+</body>
+</html>
