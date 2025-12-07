@@ -3,10 +3,13 @@ package org.example.ban_hoa_qua.service;
 import org.example.ban_hoa_qua.entity.Product;
 import org.example.ban_hoa_qua.repository.ProductRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
-
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 @Service
 public class ProductService {
@@ -23,6 +26,11 @@ public class ProductService {
     //Lấy sản phẩm nổi bật
     public List<Product> getFeaturedProducts(){
         return productRepository.findByIsFeaturedTrue();
+    }
+    //Phân trang cho shop
+    public Page<Product> getAllProductsPage(int page, int size) {
+        Pageable pageable = PageRequest.of(page, size); // page bắt đầu từ 0
+        return productRepository.findAll(pageable);
     }
     //Lấy sản phẩm mới
     public List<Product> getNewProducts(){
@@ -44,4 +52,34 @@ public class ProductService {
     public void deleteProduct(Long id) {
         productRepository.deleteById(id);
     }
+   //Lọc theo danh mục
+   public Page<Product> getProductsByCategoryPage(String categoryId, int page, int size) {
+       UUID uuid = UUID.fromString(categoryId);
+       Pageable pageable = PageRequest.of(page, size);
+       return productRepository.findByCategory_Id(uuid, pageable);
+   }
+   //thanh chọn giá
+   public Page<Product> getProductsByMaxPrice(Integer maxPrice, int page, int size) {
+       Pageable pageable = PageRequest.of(page, size);
+       return productRepository.findByPriceLessThanEqual(maxPrice, pageable);
+   }
+   //Sản phẩm giảm giá
+   public List<Product> getTop3DiscountProducts() {
+       return productRepository.findTop3ByPromotionPriceIsNotNullOrderByCreatedAtDesc();
+   }
+   //Lấy tất cả sản phẩm giảm giá
+   public Page<Product> getDiscountProducts(int page, int size) {
+       Pageable pageable = PageRequest.of(page, size);
+       return productRepository.findByPromotionPriceIsNotNull(pageable);
+   }
+   //tìm kiếm sản phẩm theo phân trang
+    public Page<Product> searchProductsPage(String keyword,int page,int size){
+        Pageable pageable = PageRequest.of(page,size);
+        return  productRepository.findByNameContaining(keyword,pageable);
+    }
+
+
+
+
+
 }

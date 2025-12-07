@@ -12,7 +12,6 @@
      visibility: visible;
      opacity: 1;
  }
-
  .back-to-top {
     position: fixed;
     right: 30px;
@@ -454,6 +453,9 @@
 /*** Single Page Start ***/
 .pagination {
     display: inline-block;
+    display: flex;
+    flex-direction: row;
+    gap: 4px; /* khoảng cách giữa các nút */
 }
   
 .pagination a {
